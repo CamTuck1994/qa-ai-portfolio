@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cam's QA portfolio</title>
+<meta name="claude:search" content="A tester's portfolio page showing three web apps he directed, tested and shipped with AI-assisted development: a fantasy card game, a card collection tracker and a street-fighting RPG. Each project shows screenshots, what it is, his role and its automated test coverage, with links to play and to the test reports. Styled like a weekly news leader page with a red tab, serif headlines and ruled panels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--soft:light-dark(#4a5156,#a9b6bd);--red:light-dark(#e3120b,#ff4a3d);--slate:light-dark(#2e6f8e,#7fbad6);--panel:light-dark(#e3ecf0,#18262e);--rule:light-dark(#121212,#3b4b54)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+a{color:var(--slate);text-underline-offset:3px}a:focus-visible,.go:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--rule)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.tab{background:var(--red);color:#fff;font:600 15px/1 Inter,sans-serif;padding:14px 16px 12px}
+.top nav{display:flex;gap:18px;flex-wrap:wrap;padding-top:12px;font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);padding:clamp(28px,5vw,56px) 0 40px;align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,52px)}
+.hero p{font-size:17px;max-width:62ch;color:var(--soft);margin:18px 0 0}
+.hero p b{color:var(--ink);font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);margin-top:28px}
+.figs div{padding:12px 12px 0 0}
+.figs strong{display:block;font:600 clamp(28px,3.4vw,40px)/1 "Source Serif 4",serif;color:var(--red)}
+.figs span{font-size:14px;color:var(--soft)}
+.hero figure{margin:0}
+figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="tab">Cam · QA and product testing</div>
+      <nav aria-label="Projects"><a href="#hollowmarch">Hollowmarch</a><a href="#cardfolio">Cardfolio</a><a href="#little-t">Me and Little T</a><a href="#how">How I work</a></nav>
+    </div>
+    <div class="hero">
+      <div>
+        <h1>Three apps I directed, tested and shipped with AI</h1>
+        <p>I'm a tester, not a programmer. On these projects I set what each app should do, <b>checked every build by hand and with automated tests</b>, raised the defects and decided what went live. The code was written by Claude, Anthropic's AI, working from my direction.</p>
+        <div class="figs">
+          <div><strong>3</strong><span>apps, all under automated test</span></div>
+          <div><strong>748</strong><span>automated checks across them</span></div>
+          <div><strong>2</strong><span>screen sizes tested: desktop and phone</span></div>
+        </div>
+      </div>
+      <figure>
+        <img src="img/hm-home.jpg" alt="Hollowmarch start screen: the game's title over a painted armoured warrior, with six decks to choose from" width="1600" height="1000">
+        <figcaption>Hollowmarch, the biggest of the three: a fantasy card game with a story, packs and a draft mode.</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<style>
+.proj{padding:clamp(36px,6vw,64px) 0;border-bottom:1px solid var(--rule)}
+.proj:nth-of-type(even){background:var(--panel)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;align-items:end;margin-bottom:24px}
+.head h2{font-size:clamp(32px,4vw,46px)}
+.head p{grid-column:1/-1;font-size:18px;margin:0;max-width:62ch}
+.kind{font-size:15px;color:var(--soft);margin:0 0 8px}
+.links{display:flex;gap:10px;flex-wrap:wrap}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--rule);color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;background:var(--bg)}
+.go.main{background:var(--red);border-color:var(--red);color:#fff}
+.go.off{color:var(--soft);border-style:dashed}
+.shots{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.shots .side{display:grid;gap:16px;align-content:start}
+.body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:32px;border-top:1px solid var(--rule);padding-top:20px}
+.body h3{font-size:22px;margin-bottom:8px}
+.body ul{margin:0;padding-left:18px}.body li{margin-bottom:6px}
+.body p{margin:0 0 8px}
+.big{font:600 44px/1 "Source Serif 4",serif;color:var(--red);display:block;margin:2px 0 6px}
+@media(max-width:860px){.shots,.body{grid-template-columns:minmax(0,1fr)}.head{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main>
+<section class="proj" id="hollowmarch" aria-labelledby="h-hm">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kind">Browser card game · working title</p><h2 id="h-hm">Hollowmarch</h2></div>
+      <div class="links"><a class="go main" href="hollowmarch/">Play it</a></div>
+      <p>A two-lane fantasy card game in the style of The Elder Scrolls: Legends, with its own cards and world: a story campaign, card packs, a deck builder, card upgrades and a roguelike draft mode with relics and ascension levels.</p>
+    </div>
+    <div class="shots">
+      <img src="img/hm-battle.jpg" alt="A Hollowmarch battle: two lanes, a dragon hero taunting the player, and a hand of five illustrated cards" width="1600" height="1000" loading="lazy">
+      <div class="side">
+        <img src="img/hm-pack.jpg" alt="Five cards turned over after opening a pack, including three legendary creatures" width="1600" height="1000" loading="lazy">
+        <img src="img/hm-draft.jpg" alt="The draft run map, with relics and a route of battles, camps and treasure leading to a dragon boss" width="1600" height="1000" loading="lazy">
+      </div>
+    </div>
+    <div class="body">
+      <div><h3>What I did</h3><ul><li>Set the rules, card abilities and game modes, one feature at a time</li><li>Played every build before it went live, and approved each release</li><li>Reported defects from play, from a lost save to a locked map, and checked each fix</li><li>Pushed the look further on every build, down to the card frames</li></ul></div>
+      <div><h3>How it's tested</h3><span class="big">304</span><p>automated checks: 152 tests, each run at desktop and phone size. They cover the rules engine, every card keyword, battles, packs, the shop, the story, draft runs and saved games.</p></div>
+      <div><h3>The picture checks</h3><p>Every test step takes a screenshot into a readable report, and a visual checker fails the run if text spills out of a button, cards overlap or text gets too small to read on a phone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="proj" id="cardfolio" aria-labelledby="h-cf">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kind">Installable web app</p><h2 id="h-cf">Cardfolio</h2></div>
+      <div class="links"><a class="go main" href="https://camtuck1994.github.io/cardfolio/">Open the app</a><a class="go" href="https://camtuck1994.github.io/cardfolio/qa/">Test dashboard</a><a class="go" href="https://github.com/CamTuck1994/cardfolio">Code</a></div>
+      <p>A Pokémon card collection tracker: what your cards are worth today, raw and graded side by side, sets and a wishlist, and a tool that estimates a card's centring grade from a photo.</p>
+    </div>
+    <div class="shots">
+      <img src="img/cf-qa.jpg" alt="Cardfolio's test dashboard: ready to release, a 100% pass rate across 364 tests, and a chart of recent runs" width="1600" height="1000" loading="lazy">
+      <div class="side">
+        <img src="img/cf-home.jpg" alt="Cardfolio dashboard showing a collection's market value and the most valuable cards" width="1600" height="1000" loading="lazy">
+        <img src="img/cf-grade.jpg" alt="The grade estimate tool with guide lines over a card and the centring each grader allows" width="1600" height="1000" loading="lazy">
+      </div>
+    </div>
+    <div class="body">
+      <div><h3>What I did</h3><ul><li>Used it as the trial for moving a team from manual testing to Playwright, alongside Jira</li><li>Set what the reports must show: every step written out, with a picture of each pass and fail</li><li>Directed a test management site for it: runs, a test library, requirements coverage, run comparison and a release report</li></ul></div>
+      <div><h3>How it's tested</h3><span class="big">364</span><p>tests in the library, run on GitHub on every change. The release report checks for failures, flaky tests, performance budgets and that every requirement is covered.</p></div>
+      <div><h3>Ready to release, or not</h3><p>The dashboard answers the question a release manager asks, in plain words, with the evidence a step below it. It turns a test run into a go or no-go decision someone outside QA can read.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="proj" id="little-t" aria-labelledby="h-lt">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kind">Browser RPG</p><h2 id="h-lt">Me and Little T</h2></div>
+      <div class="links"><a class="go main" href="https://camtuck1994.github.io/me-littlet/">Play it</a><a class="go" href="https://github.com/CamTuck1994/Me-LittleT">Code</a></div>
+      <p>A turn-based street-fighting RPG. Cam and his bulldog Thomas take back Port Ellis one district at a time: pick a route, fight crooks, spend Tings at corner shops and work up to the Kingpin.</p>
+    </div>
+    <div class="shots">
+      <img src="img/ml-next.jpg" alt="Me and Little T opening scene: young Cam walking his puppy Thomas down a street of shops in the evening" width="1600" height="1000" loading="lazy">
+      <div class="side">
+        <img src="img/ml-start.jpg" alt="Me and Little T start screen with Cam and Thomas in a rainy street, and their stats and items alongside" width="1600" height="1000" loading="lazy">
+      </div>
+    </div>
+    <div class="body">
+      <div><h3>What I did</h3><ul><li>Set the bar for replay value, with Slay the Spire, Balatro and Inscryption as the reference games</li><li>Pushed for bigger pools of items, gear, powers and enemies when it felt repetitive</li><li>Chose the "Cinema" art style after trying Pixel and Comic looks</li></ul></div>
+      <div><h3>How it's tested</h3><span class="big">80</span><p>automated checks on every push: the story, the map, battles, items, Thomas's powers, the shop, bosses, and every crook's trick and upgrade.</p></div>
+      <div><h3>Rules once, screens twice</h3><p>The game's rules are tested on desktop only, because they don't change on a phone. Every screen is tested at both sizes.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+#how{padding:clamp(36px,6vw,64px) 0}
+#how h2{font-size:clamp(30px,3.6vw,42px);max-width:22ch}
+#how>div>p{max-width:62ch;font-size:17px;color:var(--soft)}
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:3px solid var(--ink)}
+.steps li{padding:14px 16px 0 0;border-right:1px solid var(--rule);margin-right:16px}
+.steps li:last-child{border:0;margin:0}
+.steps b{display:block;font:600 20px/1.2 "Source Serif 4",serif;margin-bottom:6px}
+.steps .me{color:var(--red)}
+.steps span{font-size:15px}
+.legend{font-size:14px;color:var(--soft);margin-top:20px}
+.legend i{color:var(--red);font-style:normal;font-weight:600}
+@media(max-width:860px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{border-right:0;border-bottom:1px solid var(--rule);margin:0;padding-bottom:14px}}
+</style>
+<section id="how" aria-labelledby="h-how">
+  <div class="wrap">
+    <h2 id="h-how">How each feature got from idea to live</h2>
+    <p>The same loop on all three apps. Nothing went live until I'd seen it and said yes.</p>
+    <ol class="steps">
+      <li><b class="me">I write the ask</b><span>What it should do, in plain English, with the rules it has to keep.</span></li>
+      <li><b>Claude builds it</b><span>Code, plus new automated tests that prove each rule.</span></li>
+      <li><b>The tests run</b><span>Every check at desktop and phone size, with a screenshot of each step.</span></li>
+      <li><b class="me">I test the build</b><span>Play it on a private test page, read the report, raise what's wrong.</span></li>
+      <li><b class="me">I approve the release</b><span>Only then does it go live and get merged.</span></li>
+    </ol>
+    <p class="legend"><i>Red</i> steps are mine.</p>
+  </div>
+</section>
+
+<style>
+footer{background:var(--panel);border-top:1px solid var(--rule);padding:28px 0 36px;font-size:14px;color:var(--soft)}
+footer p{margin:0 0 8px;max-width:80ch}
+</style>
+<footer>
+  <div class="wrap">
+    <p>All three apps were built with AI-assisted development: Claude wrote the code; I set the direction, tested and approved. Find me on GitHub as <a href="https://github.com/CamTuck1994">CamTuck1994</a>.</p>
+    <p>Hollowmarch's paintings and sounds are adapted from <a href="https://www.wesnoth.org/">The Battle for Wesnoth</a> by its artists, shared under the GNU GPL (<a href="hollowmarch/COPYING-ART.txt">licence</a>, <a href="hollowmarch/ART-CREDITS.md">full credits</a>). Armour and swords are from The Metropolitan Museum of Art's open access collection.</p>
+  </div>
+</footer>
+</body>
+</html>
