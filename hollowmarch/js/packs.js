@@ -7,10 +7,10 @@ const SIZE = 5, ALL = Object.values(CARDS).filter(c => !c.token), cap = id => CA
 const ODDS = [[64, 26, 8, 2], [0, 76, 18, 6]], RICH = [[0, 70, 24, 6], [0, 0, 75, 25]];
 const of = (...sets) => ALL.filter(c => sets.includes(c.set));
 const KINDS = {
-  monster: { name: 'Monsters', odds: ODDS, pool: of(6), about: 'Wild creatures of fire, frost, storm and shadow. You only find them in here.' },
+  monster: { name: 'Monsters', odds: ODDS, pool: of(6), about: 'Wild creatures of fire, frost, storm and shadow. Found only in this pack.' },
   wild: { name: 'The Wild March', odds: ODDS, pool: of(3), about: 'Raiders, riders, spells and beasts from beyond the valley.' },
-  samurai: { name: 'Crimson Samurai', odds: ODDS, pool: of(2, 7), about: 'Six spirit samurai you can only find here, and spare copies of the whole samurai set.' },
-  weapon: { name: 'The Armoury', odds: ODDS, pool: ALL.filter(c => c.type === 'item' && c.set !== 5 && c.set !== 9), about: 'Nothing but weapons and armour, with six elemental ones you can only find here.' },
+  samurai: { name: 'Crimson Samurai', odds: ODDS, pool: of(2, 7), about: 'Six spirit samurai found nowhere else, plus the full samurai set.' },
+  weapon: { name: 'The Armoury', odds: ODDS, pool: ALL.filter(c => c.type === 'item' && c.set !== 5 && c.set !== 9), about: 'Weapons and armour only, including six elemental pieces found nowhere else.' },
   premium: { name: 'Premium', odds: RICH, pool: ALL.filter(c => [2, 3, 4, 6, 7, 8].includes(c.set) && c.rarity > 1), about: 'Every card is rare or better, and the last is always epic or legendary.' },
 };
 const book = (b = {}) => ({ found: {}, spare: {}, level: {}, ...b });

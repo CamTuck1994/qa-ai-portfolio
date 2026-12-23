@@ -3,7 +3,7 @@
 (function (root) {
 const C = typeof module !== 'undefined' ? require('./cards.js') : root, P = typeof module !== 'undefined' ? require('./packs.js') : root.Packs, S = typeof module !== 'undefined' ? require('./story.js') : root.Story;
 const { CARDS, DECKS, RELICS } = C;
-const ROWS = 8, COLS = 3, MAXHP = 30, START = 12, HEAL = 8, REST = 14, SMALLEST = 8;
+const ROWS = 8, COLS = 3, MAXHP = 30, START = 12, HEAL = 10, REST = 14, SMALLEST = 8;
 // a small seeded random, so the same run always has the same map and the same offers
 const rng = n => { let t = (n >>> 0) || 1; return () => { t += 0x6D2B79F5; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; };
 const pick = (r, a) => a[Math.floor(r() * a.length)];
@@ -18,11 +18,11 @@ function makeMap(seed, asc = 0) {
     for (let x = 0; x < COLS; x++) {
       const kind = y === 0 ? 'fight' : y === 3 && x === 1 ? 'treasure' : y === ROWS - 2 ? (x === 1 ? 'camp' : weighted(r, { fight: 2, elite: 1 })) : weighted(r, y < 2 ? { fight: 8, treasure: 1 } : { fight: 6, elite: asc >= 3 ? 3 : 2, camp: 1, treasure: 1 });
       const deck = pick(r, decks), elite = kind === 'elite';
-      row.push({ x, y, kind, ...(kind === 'fight' || elite ? { foe: deck, hero: DECKS[deck].hero, level: elite ? 2 : Math.min(2, (y < 3 ? 0 : 1) + (asc >= 6 ? 1 : 0)), hp: elite ? 22 + y + (asc >= 1 ? 2 : 0) + (asc >= 3 ? 4 : 0) + (asc >= 9 ? 4 : 0) : 14 + 2 * y + (asc >= 1 ? 2 : 0) } : {}) });
+      row.push({ x, y, kind, ...(kind === 'fight' || elite ? { foe: deck, hero: DECKS[deck].hero, level: elite ? 2 : Math.min(2, (y < 4 ? 0 : 1) + (asc >= 6 ? 1 : 0)), hp: elite ? 20 + y + (asc >= 1 ? 2 : 0) + (asc >= 3 ? 4 : 0) + (asc >= 9 ? 4 : 0) : 12 + 2 * y + (asc >= 1 ? 2 : 0) } : {}) });
     }
     rows.push(row);
   }
-  rows.push([{ x: 1, y: ROWS - 1, kind: 'boss', hero: BOSS.hero, level: 2, hp: 32 + (asc >= 4 ? 8 : 0) + (asc >= 10 ? 10 : 0) }]);
+  rows.push([{ x: 1, y: ROWS - 1, kind: 'boss', hero: BOSS.hero, level: 2, hp: 30 + (asc >= 4 ? 8 : 0) + (asc >= 10 ? 10 : 0) }]);
   return rows;
 }
 const next = (run) => run.at == null ? run.map[0] : run.at.y >= ROWS - 2 ? run.map[ROWS - 1] : run.map[run.at.y + 1].filter(n => Math.abs(n.x - run.at.x) <= 1);
@@ -45,7 +45,7 @@ function offer(run, found, how) {
 }
 
 // ---------- ascension: beat the boss to unlock the next level. Each level keeps the ones below it
-const ASC = ['', 'Every enemy has 2 more health.', 'You heal 5 after a win, not 8.', 'More elite battles, and elites have 4 more health.', 'The boss has 8 more health.', 'You start the run with 25 health.', 'Ordinary battles are one level harder.', 'Resting at a camp heals 10, not 14.', 'Every enemy draws an extra card when the battle starts.', 'Elites have 4 more health and start with an extra ember.', 'The boss has 10 more health and starts with two extra ember.'];
+const ASC = ['', 'Every enemy has 2 more health.', 'You heal 5 after a win, not 10.', 'More elite battles, and elites have 4 more health.', 'The boss has 8 more health.', 'You start the run with 25 health.', 'Ordinary battles are one level harder.', 'Resting at a camp heals 10, not 14.', 'Every enemy draws an extra card when the battle starts.', 'Elites have 4 more health and start with an extra ember.', 'The boss has 10 more health and starts with two extra ember.'];
 const TOP = 10;
 const has = (run, r) => (run.relics || []).includes(r);
 const heal = run => ((run.asc || 0) >= 2 ? 5 : HEAL) + (has(run, 'healers-kit') ? 6 : 0);
@@ -102,7 +102,7 @@ const FEATS = [
   { id: 'last-camp', name: 'Within sight', goal: 'Reach the last row before the boss.', n: 2, done: t => t.deep >= 7, of: t => [t.deep, 7] },
   { id: 'hoard', name: 'Magpie', goal: 'Hold four relics in one run.', n: 2, done: t => t.most >= 4, of: t => [t.most, 4] },
   { id: 'wins-10', name: 'Seasoned', goal: 'Win 10 draft battles.', n: 2, done: t => t.wins >= 10, of: t => [t.wins, 10] },
-  { id: 'boss', name: 'Wyrmslayer', goal: 'Beat Vhar, the boss of a draft run.', n: 3, prem: 1, done: t => t.bosses >= 1, of: t => [t.bosses, 1] },
+  { id: 'boss', name: 'Wyrmslayer', goal: 'Beat Vhar, the boss of Draft Mode.', n: 3, prem: 1, done: t => t.bosses >= 1, of: t => [t.bosses, 1] },
   { id: 'lean', name: 'Travelling light', goal: 'Beat the boss with 12 cards or fewer.', prem: 2, done: (t, run) => t.lean >= 1, of: t => [t.lean || 0, 1] },
   { id: 'no-rest', name: 'No rest for the brave', goal: 'Beat the boss without resting at a camp.', prem: 2, done: t => t.norest >= 1, of: t => [t.norest || 0, 1] },
   { id: 'wins-25', name: 'Veteran', goal: 'Win 25 draft battles.', n: 3, prem: 1, done: t => t.wins >= 25, of: t => [t.wins, 25] },
